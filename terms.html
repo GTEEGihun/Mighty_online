@@ -1,0 +1,571 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>Mighty Online — Terms of Service</title>
+<style>
+  button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2.25rem; }
+  body { padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)); }
+
+  :root{
+    --bg:#ffffff; --surface:#f5f6f3; --surface-2:#eef1ea;
+    --text:#171a1f; --muted:#5c6570; --faint:#8a929c;
+    --line:#e2e5de; --line-strong:#cfd4c9;
+    --accent:#1a5632; --accent-ink:#ffffff; --accent-soft:#e6efe7;
+    --gold:#9a7b2d; --gold-soft:#f6efdb;
+    --card:#ffffff;
+    --radius:14px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#111417; --surface:#181c1f; --surface-2:#1f2422;
+      --text:#eceee9; --muted:#a7adb3; --faint:#7d858d;
+      --line:#2a2f2c; --line-strong:#3a403b;
+      --accent:#7fc493; --accent-ink:#0f1a12; --accent-soft:#1c2b20;
+      --gold:#d4b86a; --gold-soft:#2b2718;
+      --card:#171a1d;
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} }
+  body{margin:0;background:var(--bg);color:var(--text);font-family: ui-sans-system, -apple-system, "Segoe UI", Roboto, "Noto Sans KR", "Apple SD Gothic Neo", sans-serif; line-height:1.75; font-size:16.5px; -webkit-font-smoothing:antialiased}
+  a{color:var(--accent); text-underline-offset:3px}
+  .wrap{max-width:860px;margin:0 auto;padding:0 20px 64px}
+
+  /* Header band */
+  .band{background:var(--accent);color:#fff;margin:0 -20px;padding:0 20px}
+  @media (prefers-color-scheme: dark){ .band{background:#173d24} }
+  .band-inner{max-width:820px;margin:0 auto;padding:28px 0 26px}
+  .band .game{font-size:13px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;opacity:.85}
+  .band h1{font-family: Georgia, "Times New Roman", "Noto Serif KR", serif; font-size:clamp(30px,6vw,44px); line-height:1.15; margin:8px 0 10px; font-weight:700; letter-spacing:-.01em}
+  .band p{margin:0;opacity:.92;font-size:15.5px;line-height:1.6;max-width:62ch}
+  .meta{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:16px;font-size:13.5px;opacity:.95}
+  .meta span b{font-weight:700}
+
+  /* Language toggle */
+  .langbar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 0 4px;flex-wrap:wrap}
+  .langbar .note{font-size:13.5px;color:var(--muted)}
+  .seg{display:inline-flex;background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:3px;gap:3px}
+  .seg button{border:0;background:transparent;color:var(--muted);font:inherit;font-size:14px;font-weight:600;padding:8px 16px;border-radius:999px;cursor:pointer;min-height:38px}
+  .seg button[aria-pressed="true"]{background:var(--text);color:var(--bg)}
+  .seg button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+  /* Key points */
+  .keys{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px 20px 8px;margin:18px 0 8px}
+  .keys h2{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:0 0 12px;font-family:inherit}
+  .keys ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:0 24px}
+  @media (max-width:620px){ .keys ul{grid-template-columns:1fr} }
+  .keys li{display:flex;gap:10px;padding:9px 0;border-top:1px solid var(--line);font-size:14.5px;line-height:1.55}
+  .keys li:first-child{border-top:0}
+  .keys .dot{flex:0 0 auto;width:22px;height:22px;border-radius:50%;background:var(--accent-soft);color:var(--accent);display:grid;place-items:center;font-size:12px;font-weight:800;margin-top:1px}
+  .keys li b{font-weight:700}
+
+  /* TOC */
+  nav.toc{margin:22px 0 6px}
+  nav.toc h2{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:0 0 10px}
+  nav.toc ol{margin:0;padding:0;list-style:none;counter-reset:toc;display:grid;grid-template-columns:1fr 1fr;gap:2px 28px}
+  @media (max-width:620px){ nav.toc ol{grid-template-columns:1fr} }
+  nav.toc li{counter-increment:toc}
+  nav.toc a{display:flex;gap:10px;align-items:baseline;padding:7px 2px;color:var(--text);text-decoration:none;font-size:14.5px;border-radius:6px;min-height:36px}
+  nav.toc a:hover{text-decoration:underline;text-underline-offset:3px}
+  nav.toc a::before{content:counter(toc,decimal-leading-zero);font-size:12px;font-weight:700;color:var(--gold);font-variant-numeric:tabular-nums}
+
+  /* Articles */
+  article section{padding:26px 0 4px;border-top:1px solid var(--line);margin-top:22px}
+  article section:first-child{border-top:0;margin-top:8px}
+  h2.sec{font-family: Georgia, "Times New Roman", "Noto Serif KR", serif; font-size:23px;line-height:1.3;margin:0 0 12px;display:flex;gap:12px;align-items:baseline}
+  h2.sec .no{font-family: ui-sans-system, sans-serif; font-size:13px;font-weight:800;color:var(--gold);letter-spacing:.06em;flex:0 0 auto}
+  h3{font-size:16.5px;margin:20px 0 6px}
+  p{margin:0 0 12px}
+  ul.body, ol.body{margin:0 0 14px;padding-left:22px}
+  ul.body li, ol.body li{margin:0 0 7px}
+  .muted{color:var(--muted)}
+  .small{font-size:14px}
+
+  table{width:100%;border-collapse:collapse;margin:14px 0 18px;font-size:14.5px;line-height:1.55}
+  caption{text-align:left;font-weight:700;font-size:14px;padding-bottom:8px}
+  th,td{text-align:left;padding:10px 12px;border-top:1px solid var(--line);vertical-align:top}
+  thead th{border-top:0;background:var(--surface);font-size:13px;letter-spacing:.04em}
+  td.p{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;font-weight:600}
+  th.p{text-align:right}
+  @media (max-width:560px){ th,td{padding:9px 8px} }
+
+  .callout{background:var(--gold-soft);border-radius:10px;padding:14px 16px;margin:14px 0 18px;font-size:14.5px;line-height:1.65}
+  .callout b{display:block;margin-bottom:2px}
+
+  footer{margin-top:36px;border-top:1px solid var(--line);padding-top:20px;font-size:14px;color:var(--muted);line-height:1.7}
+  footer b{color:var(--text)}
+  .contact{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px 20px;margin-top:16px;color:var(--text);font-size:15px}
+  .contact a{font-weight:600;word-break:break-all}
+
+  [hidden]{display:none !important}
+  @media print{
+    .langbar, nav.toc{display:none}
+    .band{background:#fff;color:#000;margin:0;padding:0}
+    .band-inner{padding:0 0 12px}
+    body{font-size:12pt}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="band">
+    <div class="band-inner">
+      <div class="game">Mighty Online</div>
+      <h1 data-en>Terms of Service</h1>
+      <h1 data-ko hidden>서비스 약관</h1>
+      <p data-en>Mighty Online is a free 5-player trick-taking card game (Mighty) for Android, with solo play against bots, private rooms with friends, and random matchmaking. These terms govern your use of the app and its online features.</p>
+      <p data-ko hidden>Mighty Online은 Android용 무료 5인 트릭테이킹 카드 게임(마이티)입니다. 봇과의 혼자하기, 친구와의 비공개 방, 랜덤 매치를 제공합니다. 이 약관은 앱과 온라인 기능 이용에 적용됩니다.</p>
+      <div class="meta">
+        <span data-en><b>Effective:</b> December 9, 2026</span>
+        <span data-ko hidden><b>시행일:</b> 2026년 12월 9일</span>
+        <span data-en><b>Developer:</b> Gihun Choe (individual developer)</span>
+        <span data-ko hidden><b>개발자:</b> Gihun Choe (개인 개발자)</span>
+        <span data-en><b>App:</b> Mighty Online (Android)</span>
+        <span data-ko hidden><b>앱:</b> Mighty Online (Android)</span>
+      </div>
+    </div>
+  </header>
+
+  <div class="langbar">
+    <span class="note" data-en>This page is the Terms of Service URL registered for Mighty Online on Google Play. It is publicly accessible without sign-in.</span>
+    <span class="note" data-ko hidden>이 페이지는 Google Play에 등록된 Mighty Online 서비스 약관 URL입니다. 로그인 없이 누구나 볼 수 있습니다.</span>
+    <div class="seg" role="group" aria-label="Language">
+      <button type="button" id="btn-en" aria-pressed="true">English</button>
+      <button type="button" id="btn-ko" aria-pressed="false">한국어</button>
+    </div>
+  </div>
+
+  <!-- ============ ENGLISH ============ -->
+  <div id="doc-en">
+    <div class="keys">
+      <h2>The short version</h2>
+      <ul>
+        <li><span class="dot">✓</span><span><b>Free to play.</b> No purchase is required to play any game mode.</span></li>
+        <li><span class="dot">✓</span><span><b>Points are not money.</b> Points have no cash value, cannot be bought with real money in the app, cashed out, or transferred.</span></li>
+        <li><span class="dot">✓</span><span><b>Not gambling.</b> No real-money wagering, prizes, or payouts of any kind.</span></li>
+        <li><span class="dot">✓</span><span><b>Ads support the game.</b> The app shows ads (Google AdMob). Watching an ad can earn points, within daily limits.</span></li>
+        <li><span class="dot">✓</span><span><b>Play fair.</b> Cheating, collusion to fix results, harassment, and impersonation can lead to restriction or termination.</span></li>
+        <li><span class="dot">✓</span><span><b>Virtual items are licensed, not owned.</b> Themes, card backs, and avatars are for use inside the app only.</span></li>
+      </ul>
+    </div>
+
+    <nav class="toc" aria-label="Contents">
+      <h2>Contents</h2>
+      <ol>
+        <li><a href="#en-1">Acceptance of these terms</a></li>
+        <li><a href="#en-2">The service</a></li>
+        <li><a href="#en-3">Eligibility</a></li>
+        <li><a href="#en-4">Accounts and nicknames</a></li>
+        <li><a href="#en-5">Points (virtual currency)</a></li>
+        <li><a href="#en-6">Shop and virtual items</a></li>
+        <li><a href="#en-7">Advertising</a></li>
+        <li><a href="#en-8">Acceptable use and fair play</a></li>
+        <li><a href="#en-9">Multiplayer rooms and other players</a></li>
+        <li><a href="#en-10">Intellectual property</a></li>
+        <li><a href="#en-11">Third-party services</a></li>
+        <li><a href="#en-12">Availability, changes, and updates</a></li>
+        <li><a href="#en-13">Suspension and termination</a></li>
+        <li><a href="#en-14">Disclaimers and limitation of liability</a></li>
+        <li><a href="#en-15">Changes to these terms</a></li>
+        <li><a href="#en-16">Governing law and contact</a></li>
+      </ol>
+    </nav>
+
+    <article>
+      <section id="en-1">
+        <h2 class="sec"><span class="no">01</span>Acceptance of these terms</h2>
+        <p>By downloading, installing, or using Mighty Online (the “App”), you agree to these Terms of Service (the “Terms”). If you do not agree, do not use the App. These Terms are an agreement between you and Gihun Choe, the individual developer of the App (the “Developer,” “we,” or “us”).</p>
+        <p>Google Play’s terms also apply to your download and use of the App through Google Play. If there is a conflict between these Terms and a mandatory provision of applicable law, the mandatory provision prevails.</p>
+      </section>
+
+      <section id="en-2">
+        <h2 class="sec"><span class="no">02</span>The service</h2>
+        <p>Mighty Online is a digital version of Mighty, a 5-player trick-taking card game. The App currently offers:</p>
+        <ul class="body">
+          <li><b>Solo play</b> — a session of games against computer-controlled bots, played over multiple rounds.</li>
+          <li><b>Play with friends</b> — private multiplayer rooms joined with a 5-character room code (letters and numbers). The host may add bots to fill seats in a friend room.</li>
+          <li><b>Random match</b> — matchmaking with other human players only. Bots cannot join a random match, and a random game starts only when all five seats are filled by ready human players.</li>
+          <li><b>Points, a shop, and customization</b> — virtual points used for entry fees and cosmetic items such as themes, card backs, and avatars.</li>
+        </ul>
+        <p>Online features require an internet connection. Game rules, scoring, room behavior (including host transfer when a host leaves a lobby and automatic closure of rooms with no human players), and point amounts are as implemented in the App and described in Section 5.</p>
+      </section>
+
+      <section id="en-3">
+        <h2 class="sec"><span class="no">03</span>Eligibility</h2>
+        <p>You must be at least 13 years old to use the App, or the minimum age required in your country, whichever is higher. If you are under the age of majority where you live, you may use the App only with the permission of a parent or legal guardian, who accepts these Terms on your behalf.</p>
+        <p>The App is a game of skill and chance played for virtual points only. It is not a gambling service, and it is not intended for use where playing it would violate local law. You are responsible for complying with the laws that apply to you.</p>
+      </section>
+
+      <section id="en-4">
+        <h2 class="sec"><span class="no">04</span>Accounts and nicknames</h2>
+        <p>You can play as a guest or link a Google account. Linking an account helps preserve your points and purchased shop items if you reinstall the App or change devices; guest data is stored locally and may be lost on reinstall.</p>
+        <ul class="body">
+          <li>A default nickname is generated for you (for example, “Player” plus a random number). You may change it in the App. The first change is free; later changes cost points (see Section 5).</li>
+          <li>Nicknames must not impersonate another person, contain offensive or unlawful content, or infringe anyone’s rights. If two players in the same room share a nickname, the App may display a distinguishing suffix for that room only.</li>
+          <li>You are responsible for activity under your account. Do not share account credentials, and notify us if you believe your account has been compromised.</li>
+          <li>We may reclaim or require a change to a nickname that violates these Terms.</li>
+        </ul>
+      </section>
+
+      <section id="en-5">
+        <h2 class="sec"><span class="no">05</span>Points (virtual currency)</h2>
+        <p>Points (“P”) are a virtual currency that exists only inside the App. <b>Points have no real-world or cash value.</b> They cannot be purchased with real money in the App, exchanged for money or goods, transferred to another person or account, or redeemed outside the App. Mighty Online is not gambling: no real money or anything of monetary value is wagered, won, or paid out.</p>
+        <table>
+          <caption>How points work (as currently implemented)</caption>
+          <thead><tr><th>Item</th><th class="p">Points</th></tr></thead>
+          <tbody>
+            <tr><td>Starting balance for a new player</td><td class="p">100P</td></tr>
+            <tr><td>Daily check-in (attendance)</td><td class="p">+20P / day</td></tr>
+            <tr><td>Watching an ad</td><td class="p">+20P, up to 5 per day (100P/day)</td></tr>
+            <tr><td>Solo play entry</td><td class="p">20P</td></tr>
+            <tr><td>Random match entry</td><td class="p">10P</td></tr>
+            <tr><td>Play with friends entry</td><td class="p">10P</td></tr>
+            <tr><td>Nickname change</td><td class="p">First free, then 200P</td></tr>
+            <tr><td>Record (stats) reset</td><td class="p">100P</td></tr>
+          </tbody>
+        </table>
+        <ul class="body">
+          <li><b>Refunds of entry fees.</b> For friends and random games, the entry fee is refunded if you leave before the game starts. Once a game has started, the entry fee is not refunded. In solo play, quitting before completing the session forfeits the entry fee and any session balance, as shown in the App.</li>
+          <li><b>Game outcomes.</b> Points won or lost in a game follow the App’s scoring rules and are final once recorded, except where a clear technical error occurred.</li>
+          <li><b>Balance corrections.</b> We may correct a point balance that resulted from a bug, exploit, duplicate credit, or error, and may reverse points obtained in violation of these Terms.</li>
+          <li><b>Changes.</b> Point amounts, earning methods, and daily limits may change in future updates. Changes apply going forward and will be reflected in the App.</li>
+          <li><b>No property right.</b> Your point balance is a limited, revocable license to use features of the App — not property, and not a bank or stored-value account. Points are not insured and earn no interest.</li>
+        </ul>
+      </section>
+
+      <section id="en-6">
+        <h2 class="sec"><span class="no">06</span>Shop and virtual items</h2>
+        <p>The in-app shop sells cosmetic items for points only — currently themes, card backs, and avatars (for example, paid themes, card backs, and avatars priced in points, alongside free items). No real-money payment is taken in the shop.</p>
+        <ul class="body">
+          <li>Virtual items are licensed to you for personal use inside the App. They are not owned by you, cannot be transferred, resold, or exchanged, and have no cash value.</li>
+          <li>Prices are shown in the shop popup before purchase. A completed purchase is final and the points are not refundable, except where required by law or where the item was not delivered due to a technical error.</li>
+          <li>For players signed in with a Google account, purchased items are backed up to your account and restored on reinstall. For guests, purchases are stored on the device only.</li>
+          <li>We may add, change, or discontinue shop items. If the service is permanently discontinued, virtual items and points will cease to be usable (see Section 13).</li>
+        </ul>
+      </section>
+
+      <section id="en-7">
+        <h2 class="sec"><span class="no">07</span>Advertising</h2>
+        <p>The App is supported by advertising served through Google AdMob. Ads may be shown in menus and between games, and you may choose to watch an ad to earn points, subject to the daily limit in Section 5.</p>
+        <ul class="body">
+          <li>You must not click, watch, or interact with ads fraudulently, use automation or modified software to generate ad views or point rewards, or encourage others to do so. Points earned this way may be reversed and the account restricted.</li>
+          <li>We are not responsible for the content of third-party ads. Ad personalization and data collection by ad providers are governed by their own policies and your device and Google account settings.</li>
+        </ul>
+      </section>
+
+      <section id="en-8">
+        <h2 class="sec"><span class="no">08</span>Acceptable use and fair play</h2>
+        <p>You agree not to:</p>
+        <ul class="body">
+          <li>Cheat — including using bots, scripts, modified clients, exploits, or multiple accounts to gain an unfair advantage or farm points;</li>
+          <li>Collude with other players to fix bidding, play, or results, or intentionally lose to benefit another player;</li>
+          <li>Harass, threaten, or abuse other players, or use nicknames, chat, or in-game expressions to post offensive, hateful, sexual, or unlawful content;</li>
+          <li>Impersonate the Developer, another player, or any other person;</li>
+          <li>Interfere with the service — including probing, overloading, reverse-engineering network protocols to disrupt games, or circumventing point, entry-fee, or ad limits;</li>
+          <li>Use the App for any unlawful purpose, including any form of real-money gambling connected to game outcomes.</li>
+        </ul>
+        <p>Reverse engineering is prohibited except to the extent that applicable law expressly permits it despite this restriction.</p>
+      </section>
+
+      <section id="en-9">
+        <h2 class="sec"><span class="no">09</span>Multiplayer rooms and other players</h2>
+        <ul class="body">
+          <li>Friend rooms are joined by a 5-character code (letters and numbers). Anyone you share the code with can join the room while it is open — share codes only with people you want to play with. Bots may be added only in friend rooms, never in random matches.</li>
+          <li>If a host leaves a lobby before a game starts, hosting transfers to another remaining player. A room with no human players remaining is closed automatically, and entry fees for a game that never started are refunded.</li>
+          <li>Leaving during a game is treated as a temporary absence so you can return; your seat and the game are preserved for reconnection as implemented in the App. Repeatedly abandoning games may affect your record as shown in the App.</li>
+          <li>Other players’ nicknames and in-game actions are visible to players in the same room. Play is at your own discretion; we are not responsible for other players’ conduct, but you can report a problem to us at the contact address in Section 16.</li>
+        </ul>
+      </section>
+
+      <section id="en-10">
+        <h2 class="sec"><span class="no">10</span>Intellectual property</h2>
+        <p>The App, including its code, design, artwork, card designs, themes, and the name “Mighty Online,” is owned by the Developer or its licensors and is protected by intellectual property laws. These Terms grant you a personal, non-exclusive, non-transferable, revocable license to install and use the App on devices you own or control, for personal, non-commercial entertainment.</p>
+        <p>You may not copy, modify, distribute, sell, or create derivative works from the App or its assets except as expressly permitted by law. Feedback or suggestions you send us may be used without obligation or compensation.</p>
+      </section>
+
+      <section id="en-11">
+        <h2 class="sec"><span class="no">11</span>Third-party services</h2>
+        <p>The App relies on third-party services, including Google Play, Google Firebase (authentication, database, and analytics), and Google AdMob. Your use of those services is subject to their own terms and privacy policies. We are not responsible for third-party services, content, or outages beyond our control.</p>
+        <p>How the App handles personal data is described in its Privacy Policy, available from the App’s Google Play listing.</p>
+      </section>
+
+      <section id="en-12">
+        <h2 class="sec"><span class="no">12</span>Availability, changes, and updates</h2>
+        <ul class="body">
+          <li>The App is provided on an ongoing-development basis. Features, game balance, point amounts, and shop items may be added, changed, or removed in updates.</li>
+          <li>We may require you to install an update to continue using online features, including through Google Play’s in-app update mechanism. Older versions may stop working with the online service.</li>
+          <li>Online play depends on servers and networks that may be interrupted by maintenance, outages, or connection loss. A game disrupted by a connection loss is handled as implemented in the App; we are not liable for points affected by outages beyond reasonable correction of clear errors.</li>
+        </ul>
+      </section>
+
+      <section id="en-13">
+        <h2 class="sec"><span class="no">13</span>Suspension and termination</h2>
+        <p>We may suspend or terminate your access, reset points, or remove virtual items if you violate these Terms, cheat, abuse the ad or point systems, or use the App unlawfully — with or without notice, proportionate to the violation.</p>
+        <p>You may stop using the App at any time and uninstall it. If the service is permanently discontinued, we will give reasonable notice in the App or on the Play listing where practicable. On termination or discontinuation, points and virtual items expire and have no refund or cash value, except where required by law.</p>
+      </section>
+
+      <section id="en-14">
+        <h2 class="sec"><span class="no">14</span>Disclaimers and limitation of liability</h2>
+        <div class="callout"><b>Provided “as is.”</b> To the maximum extent permitted by law, the App is provided “as is” and “as available,” without warranties of any kind, express or implied, including fitness for a particular purpose and non-infringement. We do not warrant that the App will be uninterrupted, error-free, or that game data or point balances will never be lost.</div>
+        <p>To the maximum extent permitted by law, the Developer is not liable for indirect, incidental, special, consequential, or punitive damages, or for lost points, virtual items, game progress, or data, arising from your use of or inability to use the App. Where liability cannot be excluded, it is limited to the greater of the amount you paid for the App (which is free) or USD 50.</p>
+        <p>Nothing in these Terms excludes or limits liability that cannot be excluded under applicable law, including your statutory consumer rights. If you are in the European Economic Area or the United Kingdom, nothing here removes consumer protections that apply to you by law.</p>
+      </section>
+
+      <section id="en-15">
+        <h2 class="sec"><span class="no">15</span>Changes to these terms</h2>
+        <p>We may update these Terms from time to time. The updated version will be posted at this URL with a new effective date. Material changes will also be noted in the App or its Play listing where practicable. Continuing to use the App after an update takes effect means you accept the updated Terms.</p>
+      </section>
+
+      <section id="en-16">
+        <h2 class="sec"><span class="no">16</span>Governing law and contact</h2>
+        <p>These Terms are governed by the laws of the State of Oregon, USA, without regard to conflict-of-law rules, except where mandatory consumer law in your country of residence provides otherwise. Disputes will first be addressed through good-faith contact at the address below; unresolved disputes are subject to the competent courts in Oregon, unless applicable consumer law gives you the right to bring proceedings where you live.</p>
+        <p>If any provision of these Terms is held unenforceable, the remaining provisions continue in full effect. These Terms are the entire agreement between you and the Developer regarding the App and supersede prior understandings on that subject.</p>
+        <div class="contact">
+          <b>Contact — Mighty Online developer</b><br />
+          Gihun Choe<br />
+          Email: <a href="mailto:gihun.choe124@gmail.com">gihun.choe124@gmail.com</a><br />
+          <span class="muted">For support, account or points issues, fair-play reports, and questions about these Terms, email us with your in-app nickname and a description of the issue.</span>
+        </div>
+      </section>
+    </article>
+  </div>
+
+  <!-- ============ KOREAN ============ -->
+  <div id="doc-ko" hidden>
+    <div class="keys">
+      <h2>핵심 요약</h2>
+      <ul>
+        <li><span class="dot">✓</span><span><b>무료 게임입니다.</b> 어떤 모드도 결제 없이 플레이할 수 있습니다.</span></li>
+        <li><span class="dot">✓</span><span><b>포인트는 돈이 아닙니다.</b> 현금 가치가 없고, 앱에서 실제 돈으로 살 수 없으며, 현금으로 바꾸거나 양도할 수 없습니다.</span></li>
+        <li><span class="dot">✓</span><span><b>도박이 아닙니다.</b> 실제 돈 베팅, 상금, 현금 지급은 일절 없습니다.</span></li>
+        <li><span class="dot">✓</span><span><b>광고로 운영됩니다.</b> Google AdMob 광고가 표시되고, 광고 시청 시 일일 한도 내에서 포인트를 얻을 수 있습니다.</span></li>
+        <li><span class="dot">✓</span><span><b>공정한 플레이.</b> 부정행위, 짜고 치기, 괴롭힘, 사칭은 제한 또는 이용 종료 사유가 됩니다.</span></li>
+        <li><span class="dot">✓</span><span><b>가상 아이템은 이용권입니다.</b> 테마·카드 뒷면·아바타는 앱 안에서만 쓰는 라이선스입니다.</span></li>
+      </ul>
+    </div>
+
+    <nav class="toc" aria-label="목차">
+      <h2>목차</h2>
+      <ol>
+        <li><a href="#ko-1">약관 동의</a></li>
+        <li><a href="#ko-2">서비스 소개</a></li>
+        <li><a href="#ko-3">이용 자격</a></li>
+        <li><a href="#ko-4">계정과 닉네임</a></li>
+        <li><a href="#ko-5">포인트 (가상 재화)</a></li>
+        <li><a href="#ko-6">상점과 가상 아이템</a></li>
+        <li><a href="#ko-7">광고</a></li>
+        <li><a href="#ko-8">이용 규칙과 공정한 플레이</a></li>
+        <li><a href="#ko-9">멀티플레이 방과 다른 플레이어</a></li>
+        <li><a href="#ko-10">지식재산권</a></li>
+        <li><a href="#ko-11">제3자 서비스</a></li>
+        <li><a href="#ko-12">서비스 제공, 변경, 업데이트</a></li>
+        <li><a href="#ko-13">이용 제한과 종료</a></li>
+        <li><a href="#ko-14">책임의 제한</a></li>
+        <li><a href="#ko-15">약관 변경</a></li>
+        <li><a href="#ko-16">준거법과 문의</a></li>
+      </ol>
+    </nav>
+
+    <article>
+      <section id="ko-1">
+        <h2 class="sec"><span class="no">01</span>약관 동의</h2>
+        <p>Mighty Online(이하 “앱”)을 다운로드, 설치 또는 이용하면 이 서비스 약관(이하 “약관”)에 동의한 것으로 봅니다. 동의하지 않으면 앱을 이용하지 마세요. 이 약관은 이용자와 앱의 개인 개발자인 Gihun Choe(이하 “개발자”) 사이의 계약입니다.</p>
+        <p>Google Play를 통한 다운로드와 이용에는 Google Play 약관도 적용됩니다. 이 약관과 강행법규가 충돌하면 강행법규가 우선합니다.</p>
+      </section>
+
+      <section id="ko-2">
+        <h2 class="sec"><span class="no">02</span>서비스 소개</h2>
+        <p>Mighty Online은 5인 트릭테이킹 카드 게임 ‘마이티’의 디지털 버전입니다. 현재 제공하는 기능은 다음과 같습니다.</p>
+        <ul class="body">
+          <li><b>혼자하기</b> — 봇을 상대로 여러 라운드를 플레이하는 세션</li>
+          <li><b>친구랑 하기</b> — 5자리(영문·숫자) 방 코드로 입장하는 비공개 멀티플레이 방. 방장이 봇을 넣어 빈자리를 채울 수 있습니다.</li>
+          <li><b>랜덤 매치</b> — 사람 플레이어끼리만 매칭됩니다. 랜덤 매치에는 봇이 들어올 수 없고, 5자리 모두 준비된 사람으로 채워져야 게임이 시작됩니다.</li>
+          <li><b>포인트·상점·꾸미기</b> — 입장료와 테마·카드 뒷면·아바타 등 꾸미기 아이템에 쓰는 가상 포인트</li>
+        </ul>
+        <p>온라인 기능은 인터넷 연결이 필요합니다. 게임 규칙과 점수, 방 동작(방장이 로비를 나가면 방장 승계, 사람이 없으면 방 자동 종료), 포인트 금액은 앱에 구현된 대로 적용되며, 포인트는 제5조에 정리되어 있습니다.</p>
+      </section>
+
+      <section id="ko-3">
+        <h2 class="sec"><span class="no">03</span>이용 자격</h2>
+        <p>만 13세 이상, 또는 거주 국가에서 요구하는 최소 연령 중 더 높은 기준을 충족해야 앱을 이용할 수 있습니다. 거주지 기준 성년이 아닌 경우, 부모 등 법정대리인의 허락을 받아야 하며 대리인이 본인을 대신해 이 약관에 동의합니다.</p>
+        <p>앱은 가상 포인트만으로 즐기는 게임이며 도박 서비스가 아닙니다. 이용이 현지 법에 위반되는 지역에서는 이용할 수 없으며, 적용 법률 준수는 이용자 책임입니다.</p>
+      </section>
+
+      <section id="ko-4">
+        <h2 class="sec"><span class="no">04</span>계정과 닉네임</h2>
+        <p>게스트로 플레이하거나 Google 계정을 연동할 수 있습니다. 계정을 연동하면 재설치·기기 변경 시 포인트와 구매한 상점 아이템을 보존하는 데 도움이 됩니다. 게스트 데이터는 기기에만 저장되어 재설치 시 사라질 수 있습니다.</p>
+        <ul class="body">
+          <li>기본 닉네임이 자동 생성됩니다(예: “Player” + 무작위 숫자). 닉네임은 앱에서 변경할 수 있고, 첫 변경은 무료, 이후 변경은 포인트가 듭니다(제5조).</li>
+          <li>닉네임으로 다른 사람을 사칭하거나, 불쾌·불법적인 내용을 담거나, 타인의 권리를 침해하면 안 됩니다. 같은 방에 같은 닉네임이 있으면 그 방에서만 구분용 접미사가 붙어 표시될 수 있습니다.</li>
+          <li>계정에서 일어나는 활동은 이용자 책임입니다. 계정 정보를 공유하지 말고, 도용이 의심되면 알려주세요.</li>
+          <li>약관을 위반한 닉네임은 회수하거나 변경을 요구할 수 있습니다.</li>
+        </ul>
+      </section>
+
+      <section id="ko-5">
+        <h2 class="sec"><span class="no">05</span>포인트 (가상 재화)</h2>
+        <p>포인트(“P”)는 앱 안에서만 존재하는 가상 재화입니다. <b>포인트는 실제 현금 가치가 없습니다.</b> 앱에서 실제 돈으로 구매할 수 없고, 돈이나 물건으로 교환할 수 없으며, 다른 사람이나 계정으로 양도할 수 없고, 앱 밖에서 사용할 수 없습니다. Mighty Online은 도박이 아닙니다 — 실제 돈이나 금전적 가치가 있는 어떤 것도 걸거나, 따거나, 지급하지 않습니다.</p>
+        <table>
+          <caption>포인트 운영 방식 (현재 구현 기준)</caption>
+          <thead><tr><th>항목</th><th class="p">포인트</th></tr></thead>
+          <tbody>
+            <tr><td>신규 플레이어 시작 포인트</td><td class="p">100P</td></tr>
+            <tr><td>출석 (매일)</td><td class="p">+20P / 일</td></tr>
+            <tr><td>광고 시청</td><td class="p">+20P, 하루 최대 5회 (100P/일)</td></tr>
+            <tr><td>혼자하기 입장</td><td class="p">20P</td></tr>
+            <tr><td>랜덤 매치 입장</td><td class="p">10P</td></tr>
+            <tr><td>친구랑 하기 입장</td><td class="p">10P</td></tr>
+            <tr><td>닉네임 변경</td><td class="p">첫 변경 무료, 이후 200P</td></tr>
+            <tr><td>전적 초기화</td><td class="p">100P</td></tr>
+          </tbody>
+        </table>
+        <ul class="body">
+          <li><b>입장료 환불.</b> 친구랑 하기·랜덤 매치는 게임 시작 전에 나가면 입장료가 환불되고, 게임이 시작된 뒤에는 환불되지 않습니다. 혼자하기는 세션을 끝까지 하지 않고 그만두면 앱에 표시되는 대로 입장료와 세션 잔액이 소멸합니다.</li>
+          <li><b>게임 결과.</b> 게임으로 얻거나 잃은 포인트는 앱의 점수 규칙에 따라 기록되면 확정됩니다. 명백한 기술 오류가 있는 경우는 예외입니다.</li>
+          <li><b>잔액 정정.</b> 버그, 악용, 중복 지급, 오류로 생긴 포인트는 정정할 수 있고, 약관을 위반해 얻은 포인트는 회수할 수 있습니다.</li>
+          <li><b>변경.</b> 포인트 금액, 획득 방법, 일일 한도는 업데이트에서 바뀔 수 있으며, 변경 후부터 적용되고 앱에 반영됩니다.</li>
+          <li><b>재산권 아님.</b> 포인트 잔액은 앱 기능을 이용할 수 있는 제한적이고 취소 가능한 이용권일 뿐, 재산이나 예금·선불 계정이 아닙니다. 이자도 붙지 않습니다.</li>
+        </ul>
+      </section>
+
+      <section id="ko-6">
+        <h2 class="sec"><span class="no">06</span>상점과 가상 아이템</h2>
+        <p>상점에서는 포인트로만 꾸미기 아이템을 판매합니다 — 현재 테마, 카드 뒷면, 아바타가 있으며, 무료 아이템과 포인트 가격이 붙은 아이템이 함께 있습니다. 상점에서는 실제 돈 결제를 받지 않습니다.</p>
+        <ul class="body">
+          <li>가상 아이템은 앱 안에서 개인적으로 사용할 수 있는 라이선스입니다. 소유권이 이전되지 않고, 양도·재판매·교환할 수 없으며 현금 가치가 없습니다.</li>
+          <li>가격은 구매 전에 상점 팝업에 표시됩니다. 구매가 완료되면 포인트는 환불되지 않습니다. 단, 법에서 요구하거나 기술 오류로 아이템이 지급되지 않은 경우는 예외입니다.</li>
+          <li>Google 계정으로 로그인한 경우 구매 아이템은 계정에 백업되어 재설치 시 복원됩니다. 게스트는 기기에만 저장됩니다.</li>
+          <li>상점 아이템은 추가·변경·중단될 수 있습니다. 서비스가 영구 종료되면 가상 아이템과 포인트는 더 이상 사용할 수 없습니다(제13조).</li>
+        </ul>
+      </section>
+
+      <section id="ko-7">
+        <h2 class="sec"><span class="no">07</span>광고</h2>
+        <p>앱은 Google AdMob 광고로 운영됩니다. 메뉴와 게임 사이에 광고가 표시될 수 있고, 광고를 시청하면 일일 한도(제5조) 내에서 포인트를 얻을 수 있습니다.</p>
+        <ul class="body">
+          <li>광고 클릭·시청을 부정한 방법으로 조작하거나, 자동화 도구나 변조된 소프트웨어로 광고 조회나 포인트 보상을 만들거나, 다른 사람에게 이를 권하면 안 됩니다. 이렇게 얻은 포인트는 회수되고 계정이 제한될 수 있습니다.</li>
+          <li>제3자 광고의 내용에 대해서는 책임지지 않습니다. 광고 맞춤 설정과 광고 제공자의 데이터 수집은 해당 제공자의 정책과 기기·Google 계정 설정을 따릅니다.</li>
+        </ul>
+      </section>
+
+      <section id="ko-8">
+        <h2 class="sec"><span class="no">08</span>이용 규칙과 공정한 플레이</h2>
+        <p>다음 행위는 금지됩니다.</p>
+        <ul class="body">
+          <li>봇·스크립트·변조 클라이언트·버그 악용·다중 계정으로 부당한 이득을 얻거나 포인트를 파밍하는 부정행위</li>
+          <li>다른 플레이어와 짜고 입찰·플레이·결과를 조작하거나, 특정 플레이어를 위해 일부러 져주는 행위</li>
+          <li>다른 플레이어에 대한 괴롭힘·위협·욕설, 닉네임·채팅·감정표현을 이용한 불쾌·혐오·성적·불법 콘텐츠 게시</li>
+          <li>개발자, 다른 플레이어, 그 밖의 사람을 사칭하는 행위</li>
+          <li>서비스 방해 — 과부하 유발, 게임 방해 목적의 네트워크 분석, 포인트·입장료·광고 한도 우회</li>
+          <li>게임 결과와 연결된 실제 돈 도박 등 불법 목적의 이용</li>
+        </ul>
+        <p>리버스 엔지니어링은 관련 법이 이 제한에도 불구하고 명시적으로 허용하는 범위를 제외하고 금지됩니다.</p>
+      </section>
+
+      <section id="ko-9">
+        <h2 class="sec"><span class="no">09</span>멀티플레이 방과 다른 플레이어</h2>
+        <ul class="body">
+          <li>친구 방은 5자리(영문·숫자) 코드로 입장합니다. 코드를 공유받은 사람은 방이 열려 있는 동안 입장할 수 있으니, 함께 플레이할 사람에게만 공유하세요. 봇은 친구 방에서만 넣을 수 있고, 랜덤 매치에는 들어올 수 없습니다.</li>
+          <li>방장이 게임 시작 전 로비를 나가면 남은 플레이어 중 한 명이 방장을 이어받습니다. 사람이 아무도 남지 않은 방은 자동으로 닫히고, 시작되지 않은 게임의 입장료는 환불됩니다.</li>
+          <li>대국 중 나가기는 임시 부재로 처리되어 돌아올 수 있습니다. 자리와 게임은 앱에 구현된 대로 재접속을 위해 유지됩니다.</li>
+          <li>같은 방의 플레이어에게는 닉네임과 게임 중 행동이 보입니다. 다른 플레이어의 행동 자체에 대해서는 책임지지 않지만, 문제가 있으면 제16조의 연락처로 알려주세요.</li>
+        </ul>
+      </section>
+
+      <section id="ko-10">
+        <h2 class="sec"><span class="no">10</span>지식재산권</h2>
+        <p>앱의 코드, 디자인, 아트워크, 카드 디자인, 테마, “Mighty Online” 이름 등 앱과 그 구성 요소는 개발자 또는 라이선스 제공자의 소유이며 지식재산권 법의 보호를 받습니다. 이 약관은 본인이 소유하거나 관리하는 기기에 앱을 설치해 개인적·비상업적 오락 목적으로 이용할 수 있는, 개인적이고 비독점적이며 양도할 수 없고 취소 가능한 라이선스를 부여합니다.</p>
+        <p>법이 명시적으로 허용하는 경우를 제외하고 앱이나 그 자산을 복사·수정·배포·판매하거나 2차 저작물을 만들 수 없습니다. 보내주신 의견과 제안은 보상이나 의무 없이 활용될 수 있습니다.</p>
+      </section>
+
+      <section id="ko-11">
+        <h2 class="sec"><span class="no">11</span>제3자 서비스</h2>
+        <p>앱은 Google Play, Google Firebase(인증·데이터베이스·분석), Google AdMob 등 제3자 서비스를 사용합니다. 이들 서비스의 이용에는 각 서비스의 약관과 개인정보 정책이 적용됩니다. 개발자의 통제를 벗어난 제3자 서비스, 콘텐츠, 장애에 대해서는 책임지지 않습니다.</p>
+        <p>개인정보 처리 방식은 앱의 Google Play 등록 정보에서 볼 수 있는 개인정보처리방침에 설명되어 있습니다.</p>
+      </section>
+
+      <section id="ko-12">
+        <h2 class="sec"><span class="no">12</span>서비스 제공, 변경, 업데이트</h2>
+        <ul class="body">
+          <li>앱은 계속 개발 중인 서비스입니다. 기능, 게임 밸런스, 포인트 금액, 상점 아이템은 업데이트에서 추가·변경·삭제될 수 있습니다.</li>
+          <li>온라인 기능을 계속 이용하려면 업데이트 설치가 필요할 수 있습니다(Google Play 인앱 업데이트 포함). 이전 버전은 온라인 서비스와 연결되지 않을 수 있습니다.</li>
+          <li>온라인 플레이는 서버와 네트워크 상태에 영향을 받습니다. 점검, 장애, 연결 끊김으로 게임이 중단될 수 있으며, 이로 인한 포인트 영향에 대해서는 명백한 오류를 정정하는 범위를 넘어 책임지지 않습니다.</li>
+        </ul>
+      </section>
+
+      <section id="ko-13">
+        <h2 class="sec"><span class="no">13</span>이용 제한과 종료</h2>
+        <p>약관 위반, 부정행위, 광고·포인트 시스템 악용, 불법 이용이 있으면 위반 정도에 비례해 사전 통지 없이도 접속 제한, 포인트 초기화, 가상 아이템 회수를 할 수 있습니다.</p>
+        <p>이용자는 언제든 앱 이용을 중단하고 삭제할 수 있습니다. 서비스가 영구 종료되면 가능한 범위에서 앱이나 Play 등록 정보를 통해 합리적인 기간 전에 알립니다. 종료 시 포인트와 가상 아이템은 소멸하며, 법에서 요구하는 경우를 제외하고 환불이나 현금 가치가 없습니다.</p>
+      </section>
+
+      <section id="ko-14">
+        <h2 class="sec"><span class="no">14</span>책임의 제한</h2>
+        <div class="callout"><b>“있는 그대로” 제공됩니다.</b> 법이 허용하는 최대 범위에서 앱은 “있는 그대로”, “제공 가능한 상태로” 제공되며, 특정 목적 적합성·비침해를 포함해 어떤 명시적·묵시적 보증도 하지 않습니다. 앱이 중단 없이, 오류 없이 동작하거나 게임 데이터·포인트 잔액이 절대 사라지지 않는다고 보증하지 않습니다.</div>
+        <p>법이 허용하는 최대 범위에서, 개발자는 앱 이용 또는 이용 불가로 생긴 간접적·부수적·특별·결과적·징벌적 손해와 포인트·가상 아이템·게임 진행·데이터 손실에 대해 책임지지 않습니다. 책임을 배제할 수 없는 경우, 그 책임은 앱 구매 금액(무료)과 USD 50 중 더 큰 금액으로 제한됩니다.</p>
+        <p>이 약관의 어떤 내용도 법으로 배제할 수 없는 책임이나 법정 소비자 권리를 배제·제한하지 않습니다. 유럽경제지역(EEA)이나 영국에 계신 경우, 법으로 적용되는 소비자 보호는 그대로 유지됩니다.</p>
+      </section>
+
+      <section id="ko-15">
+        <h2 class="sec"><span class="no">15</span>약관 변경</h2>
+        <p>약관은 때때로 업데이트될 수 있습니다. 변경된 약관은 새 시행일과 함께 이 URL에 게시됩니다. 중요한 변경은 가능한 범위에서 앱이나 Play 등록 정보에도 안내합니다. 변경 시행 후에도 앱을 계속 이용하면 변경된 약관에 동의한 것으로 봅니다.</p>
+      </section>
+
+      <section id="ko-16">
+        <h2 class="sec"><span class="no">16</span>준거법과 문의</h2>
+        <p>이 약관은 미국 오리건주 법을 준거법으로 합니다(법 충돌 규칙 제외). 단, 거주 국가의 강행 소비자법이 다르게 정하면 그에 따릅니다. 분쟁은 먼저 아래 연락처로 성실히 협의하고, 해결되지 않으면 오리건주 관할 법원에서 다룹니다. 단, 소비자법상 거주지에서 소송을 제기할 권리가 있는 경우는 제외합니다.</p>
+        <p>약관의 일부 조항이 집행 불가능하더라도 나머지 조항은 그대로 유효합니다. 이 약관은 앱에 관한 이용자와 개발자 사이의 완전한 합의이며, 이전의 모든 이해를 대체합니다.</p>
+        <div class="contact">
+          <b>문의 — Mighty Online 개발자</b><br />
+          Gihun Choe<br />
+          이메일: <a href="mailto:gihun.choe124@gmail.com">gihun.choe124@gmail.com</a><br />
+          <span class="muted">지원, 계정·포인트 문제, 부정행위 신고, 약관 관련 문의는 앱에서 쓰는 닉네임과 문제 내용을 적어 이메일로 보내주세요.</span>
+        </div>
+      </section>
+    </article>
+  </div>
+
+  <footer>
+    <span data-en><b>Mighty Online</b> — Terms of Service · Effective December 9, 2026 · This page applies specifically to the Mighty Online app. The English version controls in case of any difference in translation.</span>
+    <span data-ko hidden><b>Mighty Online</b> — 서비스 약관 · 시행일 2026년 12월 9일 · 이 페이지는 Mighty Online 앱에만 적용됩니다. 번역이 다르게 해석되면 영어 버전이 우선합니다.</span>
+  </footer>
+</div>
+
+<script>
+(function(){
+  var enBtn = document.getElementById('btn-en');
+  var koBtn = document.getElementById('btn-ko');
+  var docEn = document.getElementById('doc-en');
+  var docKo = document.getElementById('doc-ko');
+  function setLang(lang){
+    var isKo = lang === 'ko';
+    docEn.hidden = isKo;
+    docKo.hidden = !isKo;
+    enBtn.setAttribute('aria-pressed', String(!isKo));
+    koBtn.setAttribute('aria-pressed', String(isKo));
+    document.documentElement.lang = isKo ? 'ko' : 'en';
+    var scoped = document.querySelectorAll('[data-en],[data-ko]');
+    for (var i = 0; i < scoped.length; i++){
+      var el = scoped[i];
+      if (el.hasAttribute('data-en')) el.hidden = isKo;
+      if (el.hasAttribute('data-ko')) el.hidden = !isKo;
+    }
+    document.title = isKo ? 'Mighty Online — 서비스 약관' : 'Mighty Online — Terms of Service';
+  }
+  enBtn.addEventListener('click', function(){ setLang('en'); });
+  koBtn.addEventListener('click', function(){ setLang('ko'); });
+  // Start in Korean when the device prefers it; English otherwise (English is the controlling version).
+  try {
+    var pref = (navigator.language || '').toLowerCase();
+    if (pref.indexOf('ko') === 0) setLang('ko');
+  } catch(e) {}
+})();
+</script>
+</body>
+</html>
